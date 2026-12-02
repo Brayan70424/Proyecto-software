@@ -4,41 +4,7 @@
 
 @section('contenido')
   <div class="aplicacion">
-    <aside class="menu-lateral">
-      <a class="marca marca-lateral" href="{{ route('panel') }}">
-        <span class="marca-icono"><img src="{{ asset('assets/logo-hoja.png') }}" alt="" class="marca-imagen"></span>
-        <span>CalenDay</span>
-      </a>
-
-      <p class="etiqueta-menu">Menú</p>
-      <nav>
-        <ul class="enlaces-menu">
-          <li>
-            <a class="enlace-menu" href="{{ route('panel') }}">
-              <i class="bx bx-home-alt-2"></i><span>Inicio</span>
-            </a>
-          </li>
-          <li>
-            <a class="enlace-menu" href="{{ route('tareas') }}">
-              <i class="bx bx-task"></i><span>Mis tareas</span>
-            </a>
-          </li>
-          <li>
-            <a class="enlace-menu enlace-menu-activo" href="{{ route('calendario') }}" aria-current="page">
-              <i class="bx bx-calendar"></i><span>Calendario</span>
-            </a>
-          </li>
-          <li><span class="enlace-menu enlace-menu-inactivo"><i class="bx bx-bar-chart-alt-2"></i><span>Estadísticas</span><span class="etiqueta-pronto">Pronto</span></span></li>
-          <li><span class="enlace-menu enlace-menu-inactivo"><i class="bx bx-user"></i><span>Perfil</span><span class="etiqueta-pronto">Pronto</span></span></li>
-        </ul>
-      </nav>
-
-      <ul class="enlaces-inferiores">
-        <li>@include('partials.selector-tema', ['clase' => 'selector-tema-lateral'])</li>
-        <li><span class="enlace-menu enlace-menu-inactivo"><i class="bx bx-cog"></i><span>Configuración</span><span class="etiqueta-pronto">Pronto</span></span></li>
-        <li><button class="enlace-menu" id="boton-cerrar-sesion" type="button"><i class="bx bx-log-out"></i><span>Cerrar sesión</span></button></li>
-      </ul>
-    </aside>
+  @include('partials.menu-lateral', ['activo' => 'calendario'])
 
     <div class="zona-principal">
       <header class="barra-superior">

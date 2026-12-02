@@ -272,19 +272,6 @@ button.enlace-menu:hover,
   color: var(--color-blanco);
 }
 
-.enlace-menu-inactivo {
-  color: rgba(255, 255, 255, 0.4);
-  cursor: default;
-}
-
-.etiqueta-pronto {
-  margin-left: auto;
-  padding: 2px 7px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 9px;
-}
-
 .zona-principal {
   min-width: 0;
 }
@@ -953,8 +940,7 @@ button.enlace-menu:hover,
     white-space: nowrap;
   }
 
-  .etiqueta-menu,
-  .enlace-menu-inactivo {
+  .etiqueta-menu {
     display: none;
   }
 
@@ -1458,4 +1444,96 @@ button.enlace-menu:hover,
 
 .enlace-ver-todas[hidden] {
   display: none;
+}
+
+/* ---------- Perfil ---------- */
+.perfil-disposicion {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.tarjeta-perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 22px 22px;
+  border-radius: var(--radio-tarjeta);
+  background: var(--color-menu);
+  color: var(--color-blanco);
+  text-align: center;
+}
+
+.avatar-grande {
+  display: grid;
+  width: 84px;
+  height: 84px;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 24px;
+  background: var(--color-avatar);
+  color: var(--color-avatar-texto);
+  font-family: 'Poppins', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tarjeta-perfil h2 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+}
+
+.tarjeta-perfil p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+
+.dato-perfil {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  margin-top: 28px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dato-perfil strong {
+  font-family: 'Poppins', sans-serif;
+  font-size: 26px;
+}
+
+.dato-perfil span {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+}
+
+.nota-exito {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-primario);
+  border-radius: 10px;
+  background: var(--color-verde-suave);
+  color: var(--color-primario-texto);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .perfil-disposicion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Que un mensaje de error en un campo no mueva al campo de al lado */
+.perfil-disposicion .campo {
+  align-content: start;
 }

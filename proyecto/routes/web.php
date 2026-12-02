@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\LogoutController;
+use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\RecuperarContrasenaController;
 use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\TareaController;
@@ -55,5 +56,8 @@ Route::middleware(['auth', NoCacheHeaders::class])->group(function () {
     })->name('calendario');
 
     
+    Route::get('/perfil', [PerfilController::class, 'show'])->name('perfil');
+    Route::put('/perfil', [PerfilController::class, 'update'])->name('perfil.update');
+
     Route::post('/logout', LogoutController::class)->name('logout');
 });
