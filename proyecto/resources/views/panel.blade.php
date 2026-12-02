@@ -72,6 +72,31 @@
           </div>
         </section>
 
+        <div class="paneles-recordatorio">
+          <section class="tarjeta tarjeta-vencidas">
+            <header class="encabezado-tarjeta">
+              <div>
+                <span class="sobre-titulo sobre-titulo-alerta"><i class="bx bx-error-circle"></i> Atención</span>
+                <h2>Tareas vencidas</h2>
+              </div>
+              <span class="contador contador-alerta" id="contador-vencidas"></span>
+            </header>
+            <ul class="lista-tareas" id="lista-tareas-vencidas"></ul>
+            <a class="enlace-ver-todas" id="enlace-vencidas" href="{{ route('tareas') }}" hidden></a>
+          </section>
+
+          <section class="tarjeta">
+            <header class="encabezado-tarjeta">
+              <div>
+                <span class="sobre-titulo"><i class="bx bx-bell"></i> Recordatorio</span>
+                <h2>Pendientes de hoy</h2>
+              </div>
+              <span class="contador" id="contador-pendientes-hoy"></span>
+            </header>
+            <ul class="lista-tareas" id="lista-tareas-pendientes-hoy"></ul>
+          </section>
+        </div>
+
         <div class="paneles">
           <section class="tarjeta">
             <header class="encabezado-tarjeta">

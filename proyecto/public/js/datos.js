@@ -16,6 +16,17 @@ function buscarTarea(id) {
 function tareasDelDia(fecha) {
   return listarTareas().filter(t => t.fecha_inicio <= fecha && fecha <= t.fecha_fin);
 }
+// Vencidas: ya pasó su fecha de fin y no están completadas (las más antiguas primero).
+function tareasVencidas(hoy) {
+  return tareasEnMemoria
+    .filter(t => t.fecha_fin < hoy && t.estado !== 'Completada')
+    .sort((a, b) => a.fecha_fin.localeCompare(b.fecha_fin));
+}
+// Pendientes de hoy: hoy está dentro de su rango y siguen sin completarse.
+// Nunca coincide con una vencida, porque estas exigen fecha_fin >= hoy.
+function tareasPendientesHoy(hoy) {
+  return tareasDelDia(hoy).filter(t => t.estado !== 'Completada');
+}
 function validarTarea(datos) {
   const errores = {};
   if (!datos.nombre) errores.nombre = 'Escribe el nombre de la tarea.';

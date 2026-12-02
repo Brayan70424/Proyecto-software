@@ -75,6 +75,26 @@ function actualizarInicio() {
   pintarProgreso(tareasDeHoy);
   pintarLista('lista-tareas-hoy', tareasDeHoy, 'No tienes tareas para hoy.');
   pintarMiniCalendario(hoy);
+  pintarRecordatorios(hoy);
+}
+
+// Los dos paneles de recordatorio: tareas vencidas y pendientes de hoy.
+const MAXIMO_VENCIDAS = 5;
+
+function pintarRecordatorios(hoy) {
+  const vencidas = tareasVencidas(hoy);
+  const pendientes = tareasPendientesHoy(hoy);
+  const enlace = document.getElementById('enlace-vencidas');
+
+  document.getElementById('contador-vencidas').textContent = vencidas.length + (vencidas.length === 1 ? ' vencida' : ' vencidas');
+  document.getElementById('contador-pendientes-hoy').textContent = pendientes.length + (pendientes.length === 1 ? ' tarea' : ' tareas');
+
+  pintarLista('lista-tareas-vencidas', vencidas.slice(0, MAXIMO_VENCIDAS), 'No tienes tareas vencidas.');
+  pintarLista('lista-tareas-pendientes-hoy', pendientes, '¡Estás al día con lo de hoy!');
+
+  // Si hay más de las que caben en el panel, se ofrece ver el resto en Mis tareas
+  enlace.hidden = vencidas.length <= MAXIMO_VENCIDAS;
+  enlace.textContent = 'Ver todas (' + vencidas.length + ')';
 }
 
 prepararPagina(actualizarInicio);
