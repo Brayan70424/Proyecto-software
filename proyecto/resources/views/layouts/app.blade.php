@@ -14,6 +14,8 @@
     
     <!-- Hoja de estilos principal -->
     <link rel="stylesheet" href="{{ asset('css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/temas.css') }}">
+    <script src="{{ asset('js/tema.js') }}"></script>
 
     <!-- Pila para inyectar estilos específicos por vista (ej. auth) -->
     @yield('estilos-extras')

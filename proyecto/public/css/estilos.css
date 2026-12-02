@@ -11,6 +11,23 @@
   --color-naranja-suave: #FBEEE5;
   --color-dorado-suave: #F6ECD2;
   --color-error: #B3402E;
+
+  /* Variables que antes eran colores fijos. Con ellas los temas
+     (ver temas.css) pueden cambiar la apariencia sin tocar este archivo. */
+  --color-superficie: #FFFFFF;          /* fondo de tarjetas, inputs y ventanas */
+  --color-menu: #176B5B;                /* fondo del menú lateral */
+  --color-primario-texto: #176B5B;      /* texto con el color principal */
+  --color-sobre-error: #FFFFFF;         /* texto sobre el botón de peligro */
+  --color-borde-barra: rgba(36, 51, 47, 0.07);
+  --color-avatar: #E3C789;
+  --color-avatar-texto: #24332F;
+  --color-pendiente-texto: #B5653A;
+  --color-progreso-texto: #8A6D1F;
+  --color-punto-progreso: #D4AE4E;
+  --color-dia-pasado-1: #F8FAF8;
+  --color-dia-pasado-2: #F1F4F1;
+  --color-dia-pasado-texto: #A5AEA9;
+
   --sombra-tarjeta: 0 12px 32px rgba(36, 51, 47, 0.07);
   --radio-tarjeta: 18px;
 }
@@ -62,7 +79,7 @@ a {
 .sobre-titulo {
   display: block;
   margin-bottom: 6px;
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -122,7 +139,7 @@ a {
 
 .boton-secundario {
   border: 1px solid var(--color-borde);
-  background: var(--color-blanco);
+  background: var(--color-superficie);
   color: var(--color-texto-principal);
 }
 
@@ -132,7 +149,7 @@ a {
 
 .boton-peligro {
   background: var(--color-error);
-  color: var(--color-blanco);
+  color: var(--color-sobre-error);
 }
 
 .boton-ancho {
@@ -158,7 +175,7 @@ a {
   border: 1px solid var(--color-borde);
   border-radius: 10px;
   outline: 0;
-  background: var(--color-blanco);
+  background: var(--color-superficie);
   color: var(--color-texto-principal);
   font-size: 13px;
 }
@@ -199,7 +216,7 @@ a {
   display: flex;
   flex-direction: column;
   padding: 20px 15px 18px;
-  background: var(--color-primario);
+  background: var(--color-menu);
 }
 
 .marca-lateral {
@@ -279,7 +296,7 @@ button.enlace-menu:hover,
   justify-content: space-between;
   gap: 24px;
   padding: 12px 38px;
-  border-bottom: 1px solid rgba(36, 51, 47, 0.07);
+  border-bottom: 1px solid var(--color-borde-barra);
 }
 
 .buscador {
@@ -291,7 +308,7 @@ button.enlace-menu:hover,
   padding: 0 13px;
   border: 1px solid var(--color-borde);
   border-radius: 11px;
-  background: var(--color-blanco);
+  background: var(--color-superficie);
   color: var(--color-texto-secundario);
 }
 
@@ -316,7 +333,8 @@ button.enlace-menu:hover,
   height: 38px;
   place-items: center;
   border-radius: 12px;
-  background: #E3C789;
+  background: var(--color-avatar);
+  color: var(--color-avatar-texto);
   font-family: 'Poppins', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
@@ -353,7 +371,7 @@ button.enlace-menu:hover,
 }
 
 .encabezado-pagina h1 em {
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
 }
 
 .encabezado-pagina p {
@@ -365,7 +383,7 @@ button.enlace-menu:hover,
 .tarjeta {
   padding: 22px;
   border-radius: var(--radio-tarjeta);
-  background: var(--color-blanco);
+  background: var(--color-superficie);
   box-shadow: var(--sombra-tarjeta);
 }
 
@@ -382,7 +400,7 @@ button.enlace-menu:hover,
 }
 
 .encabezado-tarjeta a {
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
   font-size: 12px;
   font-weight: 600;
 }
@@ -391,7 +409,7 @@ button.enlace-menu:hover,
   padding: 4px 10px;
   border-radius: 20px;
   background: var(--color-verde-suave);
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
   font-size: 11px;
   font-weight: 600;
 }
@@ -528,17 +546,17 @@ button.enlace-menu:hover,
 
 .estado-pendiente {
   background: var(--color-naranja-suave);
-  color: #B5653A;
+  color: var(--color-pendiente-texto);
 }
 
 .estado-en-progreso {
   background: var(--color-dorado-suave);
-  color: #8A6D1F;
+  color: var(--color-progreso-texto);
 }
 
 .estado-completada {
   background: var(--color-verde-suave);
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
 }
 
 .acciones-tarea {
@@ -560,7 +578,7 @@ button.enlace-menu:hover,
 
 .boton-accion:hover {
   background: var(--color-verde-suave);
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
 }
 
 .mensaje-vacio {
@@ -606,7 +624,7 @@ button.enlace-menu:hover,
 }
 
 .punto-en-progreso {
-  background: #D4AE4E;
+  background: var(--color-punto-progreso);
 }
 
 .punto-completada {
@@ -650,7 +668,7 @@ button.enlace-menu:hover,
 }
 
 .texto-busqueda a {
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
   font-weight: 600;
 }
 
@@ -674,7 +692,7 @@ button.enlace-menu:hover,
   padding: 0 8px;
   border: 1px solid var(--color-borde);
   border-radius: 9px;
-  background: var(--color-blanco);
+  background: var(--color-superficie);
   color: var(--color-texto-principal);
   font-size: 12px;
   font-weight: 600;
@@ -707,7 +725,7 @@ button.enlace-menu:hover,
   padding: 8px;
   border: 1px solid var(--color-borde);
   border-radius: 11px;
-  background: var(--color-blanco);
+  background: var(--color-superficie);
   color: var(--color-texto-principal);
 }
 
@@ -716,8 +734,8 @@ button.enlace-menu:hover,
 }
 
 .dia-calendario-pasado {
-  background: repeating-linear-gradient(135deg, #F8FAF8, #F8FAF8 6px, #F1F4F1 6px, #F1F4F1 12px);
-  color: #A5AEA9;
+  background: repeating-linear-gradient(135deg, var(--color-dia-pasado-1), var(--color-dia-pasado-1) 6px, var(--color-dia-pasado-2) 6px, var(--color-dia-pasado-2) 12px);
+  color: var(--color-dia-pasado-texto);
 }
 
 .dia-calendario-seleccionado {
@@ -763,7 +781,7 @@ button.enlace-menu:hover,
   border: 1px dashed var(--color-primario);
   border-radius: 10px;
   background: var(--color-verde-suave);
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
   font-size: 12px;
   font-weight: 600;
 }
@@ -797,7 +815,7 @@ button.enlace-menu:hover,
 
 .mini-dia-con-tareas {
   background: var(--color-verde-suave);
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
   font-weight: 600;
 }
 
@@ -812,6 +830,7 @@ button.enlace-menu:hover,
   padding: 26px;
   border: 0;
   border-radius: var(--radio-tarjeta);
+  background: var(--color-superficie);
   color: var(--color-texto-principal);
   box-shadow: 0 24px 60px rgba(36, 51, 47, 0.25);
 }
@@ -869,7 +888,7 @@ button.enlace-menu:hover,
   padding: 12px 18px;
   border-radius: 11px;
   background: var(--color-texto-principal);
-  color: var(--color-blanco);
+  color: var(--color-fondo);
   font-size: 13px;
   opacity: 0;
   pointer-events: none;
@@ -1347,4 +1366,55 @@ button.enlace-menu:hover,
     padding: 7px 8px;
     font-size: 11px;
   }
+}
+/* ---------- Selector de tema (claro / oscuro / daltonismo) ---------- */
+.selector-tema {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.selector-tema-lateral {
+  margin: 0 0 8px;
+}
+
+.boton-tema {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 18px;
+}
+
+.boton-tema:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.boton-tema[aria-pressed="true"] {
+  background: var(--color-blanco);
+  color: var(--color-menu);
+}
+
+/* Versión para las pantallas sin menú lateral (login, registro...) */
+.selector-tema-flotante {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+}
+
+.selector-tema-flotante .boton-tema {
+  border-color: var(--color-borde);
+  background: var(--color-superficie);
+  color: var(--color-texto-principal);
+}
+
+.selector-tema-flotante .boton-tema[aria-pressed="true"] {
+  border-color: var(--color-primario);
+  background: var(--color-primario);
+  color: var(--color-blanco);
 }

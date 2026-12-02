@@ -3,6 +3,7 @@
 @section('titulo', 'Restablecer contraseña')
 
 @section('contenido')
+  @include('partials.selector-tema', ['clase' => 'selector-tema-flotante'])
   <div class="contenedor-autenticacion">
     <div class="tarjeta tarjeta-auth">
       <div class="encabezado-auth">

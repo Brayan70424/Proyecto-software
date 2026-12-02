@@ -1,0 +1,111 @@
+/*
+  Temas de la aplicación.
+  No se cambia ningún estilo: solo se redefinen las variables de :root
+  (estilos.css y estilos-f.css) según el atributo data-tema del <html>.
+  Sin atributo (o con "claro") se usan los colores originales.
+  El atributo lo pone public/js/tema.js.
+*/
+
+/* ---------- Tema oscuro (paleta violeta) ---------- */
+html[data-tema="oscuro"] {
+  color-scheme: dark; /* hace que calendarios y listas nativas también sean oscuros */
+
+  --color-primario: #8B5CF6;            /* morado violeta */
+  --color-primario-oscuro: #6D3FD6;
+  --color-secundario: #A78BFA;          /* lavanda */
+  --color-fondo: #171426;               /* fondo oscuro */
+  --color-superficie: #24203A;          /* morado profundo: paneles y tarjetas */
+  --color-menu: #24203A;
+  --color-texto-principal: #EAE5F5;     /* blanco lavanda */
+  --color-texto-secundario: #A39BB8;    /* gris lavanda */
+  --color-primario-texto: #A78BFA;
+  --color-borde: #3A3458;
+  --color-borde-barra: #3A3458;
+  --color-verde-suave: #2E2850;
+  --color-naranja-suave: #3A3358;
+  --color-dorado-suave: #3D3420;
+  --color-error: #F87171;
+  --color-sobre-error: #171426;
+  --color-avatar: #A78BFA;
+  --color-avatar-texto: #171426;
+  --color-pendiente-texto: #C4B5FD;
+  --color-progreso-texto: #E3C36A;
+  --color-punto-progreso: #E3C36A;
+  --color-dia-pasado-1: #1D1930;
+  --color-dia-pasado-2: #24203A;
+  --color-dia-pasado-texto: #6F6788;
+  --sombra-tarjeta: 0 12px 32px rgba(0, 0, 0, 0.35);
+
+}
+
+/* ---------- Tema daltonismo ----------
+   Colores azul y naranja (se distinguen bien con los tipos más comunes de
+   daltonismo, a diferencia del rojo y el verde), bordes más marcados y,
+   sobre todo, formas e íconos: nada depende solo del color. */
+html[data-tema="daltonismo"] {
+  --color-primario: #0072B2;            /* azul */
+  --color-primario-oscuro: #005A8C;
+  --color-secundario: #E69F00;          /* naranja */
+  --color-fondo: #FAFAFA;
+  --color-superficie: #FFFFFF;
+  --color-menu: #005A8C;
+  --color-texto-principal: #1A1A1A;
+  --color-texto-secundario: #4D4D4D;
+  --color-primario-texto: #005A8C;
+  --color-borde: #8C8C8C;
+  --color-borde-barra: #BDBDBD;
+  --color-verde-suave: #E1EEF7;
+  --color-naranja-suave: #FCEBCB;
+  --color-dorado-suave: #F5E1EC;
+  --color-error: #A63D00;
+  --color-sobre-error: #FFFFFF;
+  --color-avatar: #E69F00;
+  --color-avatar-texto: #1A1A1A;
+  --color-pendiente-texto: #7A4F00;
+  --color-progreso-texto: #7A2A55;
+  --color-punto-progreso: #CC79A7;
+  --color-dia-pasado-texto: #6B6B6B;
+
+}
+
+/* En daltonismo cada estado tiene una forma distinta además de su color */
+html[data-tema="daltonismo"] .punto {
+  width: 10px;
+  height: 10px;
+}
+
+html[data-tema="daltonismo"] .punto-pendiente {      /* círculo vacío */
+  border: 2px solid var(--color-secundario);
+  background: transparent;
+}
+
+html[data-tema="daltonismo"] .punto-en-progreso {    /* cuadrado */
+  border-radius: 2px;
+}
+
+html[data-tema="daltonismo"] .punto-completada {     /* círculo lleno */
+  background: var(--color-primario);
+}
+
+/* Las etiquetas de estado y los errores llevan un símbolo antes del texto */
+html[data-tema="daltonismo"] .estado-pendiente::before {
+  content: "○ ";
+}
+
+html[data-tema="daltonismo"] .estado-en-progreso::before {
+  content: "■ ";
+}
+
+html[data-tema="daltonismo"] .estado-completada::before {
+  content: "✓ ";
+}
+
+html[data-tema="daltonismo"] .error-campo:not(:empty)::before,
+html[data-tema="daltonismo"] .aviso-error::before {
+  content: "⚠ ";
+}
+
+/* El logo es verde oscuro: en el tema oscuro se muestra en claro para que se vea */
+html[data-tema="oscuro"] .marca-imagen {
+  filter: brightness(0) invert(0.9);
+}

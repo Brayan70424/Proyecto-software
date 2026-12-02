@@ -22,6 +22,7 @@
       </nav>
 
       <ul class="enlaces-inferiores">
+        <li>@include('partials.selector-tema', ['clase' => 'selector-tema-lateral'])</li>
         <li><span class="enlace-menu enlace-menu-inactivo"><i class="bx bx-cog"></i><span>Configuración</span><span class="etiqueta-pronto">Pronto</span></span></li>
         <li><button class="enlace-menu" id="boton-cerrar-sesion" type="button"><i class="bx bx-log-out"></i><span>Cerrar sesión</span></button></li>
       </ul>
@@ -127,6 +128,7 @@
       <div class="campo">
         <label for="descripcion">Descripción</label>
         <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+        <small class="error-campo" id="error-descripcion"></small>
       </div>
 
       <div class="campos-en-fila">
