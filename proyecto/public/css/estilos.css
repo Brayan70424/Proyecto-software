@@ -1537,3 +1537,125 @@ button.enlace-menu:hover,
 .perfil-disposicion .campo {
   align-content: start;
 }
+
+/* ---------- Estadísticas ---------- */
+.tarjetas-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.tarjeta-dato {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.tarjeta-dato-destacada {
+  padding: 22px;
+  border-radius: var(--radio-tarjeta);
+  background: linear-gradient(120deg, var(--color-primario-oscuro), var(--color-primario));
+  color: var(--color-blanco);
+}
+
+.etiqueta-dato {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-texto-secundario);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tarjeta-dato-destacada .etiqueta-dato,
+.tarjeta-dato-destacada .texto-dato {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.numero-dato {
+  font-family: 'Poppins', sans-serif;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.texto-dato {
+  color: var(--color-texto-secundario);
+  font-size: 12px;
+}
+
+.grafico-barras {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 16px;
+  padding: 10px 0 4px;
+}
+
+.barra-columna {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.barra-valor {
+  font-weight: 700;
+}
+
+.barra-valor small {
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+.barra-caja {
+  display: flex;
+  width: 48px;
+  height: 180px;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-fondo);
+}
+
+.barra-relleno {
+  width: 100%;
+  min-height: 6px;
+  border-radius: 12px;
+}
+
+.barra-pendiente {
+  background: var(--color-secundario);
+}
+
+.barra-en-progreso {
+  background: var(--color-punto-progreso);
+}
+
+.barra-completada {
+  background: var(--color-primario);
+}
+
+.barra-nombre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.enlace-ver-todas-inline {
+  color: var(--color-primario-texto);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .tarjetas-estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .tarjetas-estadisticas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

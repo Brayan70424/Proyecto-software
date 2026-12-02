@@ -6,7 +6,7 @@
     'panel'        => ['Inicio',       'bx-home-alt-2',     route('panel')],
     'tareas'       => ['Mis tareas',   'bx-task',           route('tareas')],
     'calendario'   => ['Calendario',   'bx-calendar',       route('calendario')],
-    'estadisticas' => ['Estadísticas', 'bx-bar-chart-alt-2', null],
+    'estadisticas' => ['Estadísticas', 'bx-bar-chart-alt-2', route('estadisticas')],
     'perfil'       => ['Perfil',       'bx-user',           route('perfil')],
   ];
 @endphp
@@ -21,13 +21,9 @@
     <ul class="enlaces-menu">
       @foreach ($enlaces as $clave => [$texto, $icono, $url])
         <li>
-          @if ($url === null)
-            <span class="enlace-menu enlace-menu-inactivo"><i class="bx {{ $icono }}"></i><span>{{ $texto }}</span><span class="etiqueta-pronto">Pronto</span></span>
-          @else
           <a class="enlace-menu {{ $activo === $clave ? 'enlace-menu-activo' : '' }}" href="{{ $url }}" @if ($activo === $clave) aria-current="page" @endif>
             <i class="bx {{ $icono }}"></i><span>{{ $texto }}</span>
           </a>
-          @endif
         </li>
       @endforeach
     </ul>

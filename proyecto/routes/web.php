@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EstadisticasController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\PerfilController;
@@ -56,6 +57,8 @@ Route::middleware(['auth', NoCacheHeaders::class])->group(function () {
     })->name('calendario');
 
     
+    Route::get('/estadisticas', [EstadisticasController::class, 'index'])->name('estadisticas');
+
     Route::get('/perfil', [PerfilController::class, 'show'])->name('perfil');
     Route::put('/perfil', [PerfilController::class, 'update'])->name('perfil.update');
 
