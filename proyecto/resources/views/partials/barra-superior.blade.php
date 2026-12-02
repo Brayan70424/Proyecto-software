@@ -5,6 +5,8 @@
     <input id="buscador-tareas" type="search" name="busqueda" placeholder="Buscar tareas..." aria-label="Buscar tareas">
   </form>
 
+  @include('partials.selector-tema', ['clase' => 'selector-tema-barra'])
+
   <a class="perfil-usuario" href="{{ route('perfil') }}">
     <span class="avatar-usuario">{{ mb_substr(auth()->user()->nombre, 0, 1) }}</span>
     <span class="datos-usuario">

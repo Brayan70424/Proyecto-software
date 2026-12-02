@@ -30,7 +30,6 @@
   </nav>
 
   <ul class="enlaces-inferiores">
-    <li>@include('partials.selector-tema', ['clase' => 'selector-tema-lateral'])</li>
     <li><button class="enlace-menu" id="boton-cerrar-sesion" type="button"><i class="bx bx-log-out"></i><span>Cerrar sesión</span></button></li>
   </ul>
 </aside>

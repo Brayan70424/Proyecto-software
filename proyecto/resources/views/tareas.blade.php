@@ -13,6 +13,8 @@
           <input id="buscador-tareas" type="search" name="busqueda" placeholder="Buscar tareas..." aria-label="Buscar tareas">
         </form>
 
+        @include('partials.selector-tema', ['clase' => 'selector-tema-barra'])
+
         <div class="perfil-usuario">
           <span class="avatar-usuario" id="inicial-usuario"></span>
           <span class="datos-usuario">
